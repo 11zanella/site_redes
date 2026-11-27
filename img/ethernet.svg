@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+<rect width="640" height="300" rx="18" fill="#edf4fc"/>
+<rect x="205" y="65" width="230" height="105" rx="12" fill="#174f91"/>
+<rect x="225" y="85" width="190" height="65" rx="6" fill="#102f54"/>
+<g fill="#63c4a5"><circle cx="250" cy="117" r="7"/><circle cx="280" cy="117" r="7"/><circle cx="310" cy="117" r="7"/><circle cx="340" cy="117" r="7"/><circle cx="370" cy="117" r="7"/><circle cx="400" cy="117" r="7"/></g>
+<g stroke="#174f91" stroke-width="9" fill="none" stroke-linecap="round"><path d="M245 170v35H115v35"/><path d="M320 170v70"/><path d="M395 170v35h130v35"/></g>
+<g fill="#fff" stroke="#174f91" stroke-width="5"><rect x="70" y="235" width="90" height="42" rx="7"/><rect x="275" y="235" width="90" height="42" rx="7"/><rect x="480" y="235" width="90" height="42" rx="7"/></g>
+<g fill="#174f91"><rect x="88" y="247" width="54" height="6" rx="3"/><rect x="293" y="247" width="54" height="6" rx="3"/><rect x="498" y="247" width="54" height="6" rx="3"/></g>
+<text x="320" y="38" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="#174f91">Rede Ethernet</text>
+</svg>

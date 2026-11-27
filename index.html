@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guia de arquitetura, cabeamento e protocolos de redes locais e industriais.">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Redes Locais e Industriais</title>
+</head>
+<body>
+    <header class="cabecalho">
+        <h1 class="titulo-principal">Redes Locais e Industriais</h1>
+        <p class="subtitulo-principal">Arquitetura, cabeamento e protocolos de comunicação</p>
+        <nav class="menu-navegacao">
+            <a href="#inicio">Início</a>
+            <a href="#bloco-a">Redes corporativas</a>
+            <a href="#bloco-b">Redes industriais</a>
+            <a href="#analise">Roteiro técnico</a>
+        </nav>
+    </header>
+
+    <main class="conteudo-principal" id="inicio">
+        <section class="cartao-introducao">
+            <h2 class="titulo-secao">Apresentação</h2>
+            <p>As redes de comunicação permitem a troca de informações entre computadores, equipamentos de automação, sensores, controladores e sistemas de supervisão. Nas redes corporativas, o foco costuma estar na comunicação de dados entre dispositivos. No ambiente industrial, além da comunicação, fatores como tempo de resposta, confiabilidade, imunidade a ruídos e condições de instalação são fundamentais.</p>
+            <p>Este guia reúne tecnologias de redes locais e industriais e apresenta seus meios físicos, interfaces elétricas, formas de acesso ao meio e características de desempenho.</p>
+            <div class="aviso">
+                <strong>Observação:</strong> taxas, distâncias e recursos podem variar conforme a versão do padrão, o equipamento, o cabo e as condições de instalação. Os valores apresentados são referências típicas, não substituindo a documentação do fabricante.
+            </div>
+        </section>
+
+        <section class="cartao-componente" id="piramide">
+            <h2 class="titulo-secao">Pirâmide da Automação Industrial</h2>
+            <p class="texto-introducao">A pirâmide representa os níveis de comunicação e organização de uma indústria. Na base ficam os dispositivos próximos ao processo; no topo, os sistemas que integram e analisam as informações da fábrica.</p>
+            <div class="piramide-automacao">
+                <div class="nivel-piramide nivel-integracao">
+                    <strong>Integração / IIoT / Nuvem</strong>
+                    <span>ERP, MES, análise de dados e serviços em nuvem</span>
+                </div>
+                <div class="nivel-piramide nivel-supervisao">
+                    <strong>Supervisão</strong>
+                    <span>IHM, SCADA, monitoramento e operação</span>
+                </div>
+                <div class="nivel-piramide nivel-controle">
+                    <strong>Controle e processos</strong>
+                    <span>CLPs, controladores, inversores e redes de controle</span>
+                </div>
+                <div class="nivel-piramide nivel-campo">
+                    <strong>Campo — Sensores e atuadores</strong>
+                    <span>Sensores, válvulas, motores e instrumentos</span>
+                </div>
+            </div>
+            <p class="legenda-piramide">As redes industriais conectam principalmente os níveis de campo e controle. Ethernet industrial e protocolos de integração também permitem a comunicação com a supervisão e os sistemas de gestão.</p>
+        </section>
+
+        <section class="cartao-componente" id="bloco-a">
+            <h2 class="titulo-secao">Bloco A — Redes Corporativas / Locais</h2>
+            <p class="texto-introducao">Tecnologias utilizadas para conectar computadores, servidores, dispositivos móveis e infraestrutura de comunicação.</p>
+            <div class="grade-cartoes">
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">1. Ethernet (IEEE 802.3)</h3>
+                    <div class="container-img"><img src="./img/ethernet.svg" alt="Ilustração de um switch Ethernet conectado a dispositivos"></div>
+                    <p><span class="destaque">Meio e conectores:</span> utiliza principalmente cabos de par trançado UTP ou STP, como Cat 5e, Cat 6 e superiores, com conectores 8P8C (comumente chamados RJ45). Também pode utilizar fibra óptica.</p>
+                    <p><span class="destaque">Topologia:</span> estrela em redes com switches; barramento foi usado em implementações antigas com cabo coaxial.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> transmissão elétrica diferencial no cobre ou pulsos luminosos na fibra. A Ethernet comum não fornece energia, mas o padrão PoE permite transportar dados e alimentação pelo cabo.</p>
+                    <p><span class="destaque">Ruído e proteção:</span> o par trançado reduz interferências; cabos blindados exigem instalação e aterramento adequados. A fibra é imune a interferência eletromagnética.</p>
+                    <p><span class="destaque">Acesso e quadro:</span> redes Ethernet com switch operam em full-duplex e não utilizam CSMA/CD no funcionamento normal. O quadro contém MAC de destino e origem, campo de tipo/tamanho, dados e FCS com CRC.</p>
+                    <p><span class="destaque">Desempenho:</span> velocidades comuns incluem 10 Mb/s, 100 Mb/s, 1 Gb/s e múltiplos Gb/s. Em cobre, o canal Ethernet típico chega a 100 m por segmento. É adequada a redes corporativas e de supervisão; o determinismo depende de mecanismos adicionais.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">2. Wi-Fi (IEEE 802.11)</h3>
+                    <div class="container-img"><img src="./img/wifi.svg" alt="Ilustração de comunicação sem fio Wi-Fi"></div>
+                    <p><span class="destaque">Meio e conectores:</span> comunicação sem fio por radiofrequência, principalmente nas faixas de 2,4 GHz, 5 GHz e, em padrões recentes, 6 GHz. Não utiliza cabo de dados entre o cliente e o ponto de acesso; antenas são conectadas por interfaces próprias do equipamento.</p>
+                    <p><span class="destaque">Topologia:</span> normalmente infraestrutura em estrela lógica, com dispositivos associados a um ponto de acesso. Também existem modos diretos e redes mesh.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> utiliza ondas de rádio moduladas digitalmente. A alimentação é separada, embora o ponto de acesso possa receber energia por PoE.</p>
+                    <p><span class="destaque">Ruído e proteção:</span> paredes, máquinas, outros transmissores e redes próximas podem causar atenuação e interferência. Segurança depende de autenticação e criptografia, como WPA2 ou WPA3.</p>
+                    <p><span class="destaque">Acesso e quadro:</span> utiliza CSMA/CA para reduzir colisões. Os quadros 802.11 incluem campos de controle, endereços, dados e verificação de integridade (FCS).</p>
+                    <p><span class="destaque">Desempenho:</span> a taxa depende da geração, largura de canal, antenas e ambiente; padrões atuais podem alcançar centenas de Mb/s ou vários Gb/s em condições adequadas. A cobertura varia conforme obstáculos e potência. Não oferece determinismo estrito e é mais comum em acesso corporativo, mobilidade e supervisão.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">3. Fibra Óptica (Multimodo e Monomodo)</h3>
+                    <div class="container-img"><img src="./img/fibra-optica.svg" alt="Ilustração de transmissão de dados por fibra óptica"></div>
+                    <p><span class="destaque">Meio e conectores:</span> transmite dados por luz em fibras de vidro ou plástico. A multimodo utiliza núcleo maior e é comum em distâncias menores; a monomodo utiliza núcleo menor e atende enlaces de maior distância. Conectores comuns: LC, SC e ST.</p>
+                    <p><span class="destaque">Topologia:</span> pode formar enlaces ponto a ponto em estrela, anel, árvore ou malha, conforme os equipamentos de rede.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> os dados são representados por pulsos ópticos. A fibra não conduz energia elétrica; os equipamentos nas extremidades precisam de alimentação própria.</p>
+                    <p><span class="destaque">Ruído e proteção:</span> é imune a interferência eletromagnética e não cria caminho de corrente entre equipamentos. Exige cuidado com raio de curvatura, limpeza e proteção dos conectores.</p>
+                    <p><span class="destaque">Acesso e quadro:</span> não define, sozinha, o método MAC; transporta protocolos como Ethernet. O formato do quadro depende do protocolo utilizado sobre a fibra.</p>
+                    <p><span class="destaque">Desempenho:</span> pode operar em velocidades de Gb/s e superiores. A distância depende do tipo de fibra, transceptor e orçamento óptico, podendo ir de centenas de metros a dezenas de quilômetros. É usada no backbone, interligação entre prédios e ambientes industriais com muito ruído.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cartao-componente" id="bloco-b">
+            <h2 class="titulo-secao">Bloco B — Redes e Protocolos Industriais</h2>
+            <p class="texto-introducao">Protocolos empregados na comunicação entre sensores, atuadores, controladores, sistemas de supervisão e plataformas de integração.</p>
+            <div class="imagem-industria"><img src="./img/industria.svg" alt="Ilustração de uma fábrica com equipamentos conectados por uma rede industrial"></div>
+            <div class="grade-cartoes" id="lista-tecnologias">
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">4. PROFINET</h3>
+                    <p><span class="destaque">Meio e topologia:</span> Ethernet industrial sobre par trançado, normalmente com conectores RJ45 ou M12 D-coded; também pode usar fibra. Suporta estrela, linha, árvore e anel, conforme os switches e dispositivos.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinalização Ethernet; alimentação geralmente separada, com possibilidade de soluções específicas de alimentação e dados em infraestrutura industrial. Blindagem e equipotencialização são importantes.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> utiliza quadros Ethernet. RT prioriza o tráfego cíclico; IRT utiliza sincronização e agendamento para comunicação de tempo real. Diagnósticos e dados de processo são organizados em serviços PROFINET.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> normalmente 100 Mb/s em muitas instalações, com variantes e equipamentos de maior velocidade. Enlaces de cobre seguem limites Ethernet, geralmente até 100 m por segmento. Pode oferecer comunicação determinística com IRT; atua principalmente em controle, dispositivos de campo e integração com supervisão.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">5. EtherNet/IP</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza Ethernet padrão e cabeamento de par trançado ou fibra, com conectores RJ45 e M12 em aplicações industriais. Topologias comuns: estrela, linha, árvore e anel com equipamentos compatíveis.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinalização Ethernet; alimentação normalmente separada, podendo coexistir com PoE em equipamentos apropriados. Blindagem, aterramento e instalação industrial correta ajudam a reduzir EMI.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> utiliza o protocolo CIP sobre TCP/IP para mensagens explícitas e UDP/IP para dados de I/O em tempo real. Os quadros Ethernet carregam os pacotes; mecanismos de integridade incluem FCS/CRC Ethernet.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> 10/100 Mb/s e velocidades superiores conforme a infraestrutura. O cobre Ethernet costuma limitar cada segmento a 100 m. O desempenho cíclico depende da configuração e da rede; é usado em controle, acionamentos, I/O distribuída e supervisão.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">6. Modbus RTU</h3>
+                    <p><span class="destaque">Meio e topologia:</span> normalmente utiliza RS-485 em par trançado blindado, com bornes ou conectores industriais. A topologia recomendada é barramento linear, com terminações nas extremidades; derivações devem ser curtas.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinal diferencial RS-485. A alimentação dos dispositivos é feita separadamente, salvo soluções específicas do fabricante. Blindagem e referência de potencial adequadas ajudam contra ruídos.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> comunicação serial mestre-escravo (cliente-servidor na terminologia atual): o mestre inicia as solicitações e os dispositivos respondem. A mensagem inclui endereço, código de função, dados e CRC de 16 bits. O silêncio entre quadros delimita mensagens RTU.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> taxas comuns vão de 9,6 kb/s a 115,2 kb/s, dependendo dos equipamentos; 1.200 m é uma referência frequente para RS-485 em condições adequadas e taxas menores. É simples e amplamente usado em instrumentação e controle, mas o tempo depende do ciclo de consulta.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">7. PROFIBUS DP</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza principalmente cabo de par trançado blindado roxo, com conectores D-Sub de 9 pinos ou M12. A topologia é barramento linear com terminadores nas duas extremidades.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> transmissão diferencial baseada em RS-485. A alimentação dos dispositivos costuma ser separada do barramento de dados. Blindagem contínua e aterramento correto são essenciais.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> utiliza passagem de token entre mestres e comunicação cíclica mestre-escravo com estações subordinadas. Os telegramas possuem delimitadores, endereços, controle, dados e verificação de redundância.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> taxas de 9,6 kb/s até 12 Mb/s; a distância por segmento diminui em taxas maiores (por exemplo, cerca de 100 m em 12 Mb/s e até 1.200 m em taxas baixas, conforme cabo). Possui comportamento previsível em sistemas configurados; atua no nível de controle e dispositivos de campo.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">8. PROFIBUS PA</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza cabo de par trançado blindado próprio para barramento de processo, com acopladores e terminadores. Pode utilizar topologia tronco e derivações, respeitando o projeto do segmento.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> comunicação digital Manchester Bus Powered (MBP), a 31,25 kb/s. O mesmo par pode transportar dados e alimentar instrumentos. Em áreas classificadas, podem ser aplicados conceitos de segurança intrínseca e FISCO, conforme projeto e certificação.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> normalmente usa mestre e dispositivos de campo; o protocolo PROFIBUS organiza telegramas cíclicos e acíclicos com endereçamento e verificação de erros.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> taxa fixa de 31,25 kb/s. A extensão depende de alimentação, número de dispositivos, tipo de cabo e barreiras; segmentos podem alcançar centenas de metros e, em projetos adequados, aproximadamente 1.900 m. É voltado a instrumentação e controle de processos, com comunicação previsível.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">9. HART e WirelessHART</h3>
+                    <p><span class="destaque">Meio e topologia:</span> HART convencional utiliza o par do laço de corrente 4–20 mA. WirelessHART utiliza rádio na faixa de 2,4 GHz, formando rede mesh. Conexões cabeadas usam bornes; a versão sem fio utiliza antenas integradas ou externas.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> HART sobrepõe sinal digital FSK Bell 202 ao sinal analógico 4–20 mA, sem interromper a medição analógica. WirelessHART transmite dados por rádio; dispositivos podem usar bateria ou alimentação externa.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> HART cabeado pode operar ponto a ponto ou multidrop. WirelessHART utiliza comunicação sincronizada por tempo e saltos de frequência, com roteamento mesh. Mensagens contêm endereçamento, comandos e dados, com verificação de integridade.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> HART digital opera tipicamente a 1.200 bit/s. A distância cabeada depende do laço e da carga; WirelessHART depende do ambiente e da malha. É muito usado em instrumentação, configuração e diagnóstico de processos; não é destinado a controle rápido de movimento.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">10. Foundation Fieldbus (H1 e HSE)</h3>
+                    <p><span class="destaque">Meio e topologia:</span> H1 utiliza par trançado blindado em barramento com derivações; HSE utiliza Ethernet, geralmente em estrela ou árvore. Conectores dependem da instalação, incluindo bornes e conectores Ethernet.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> H1 usa sinal digital Manchester a 31,25 kb/s e pode alimentar instrumentos pelo mesmo par. HSE utiliza Ethernet e alimentação separada. H1 pode empregar segurança intrínseca/FISCO quando o projeto permitir.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> H1 utiliza escalonador de link ativo (LAS), que organiza transmissões programadas e não programadas. Os dados são transportados em quadros com endereçamento e checagem de erros. HSE utiliza mecanismos Ethernet/IP.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> H1 opera a 31,25 kb/s; HSE utiliza velocidades Ethernet, normalmente 100 Mb/s ou superiores. A distância H1 depende da alimentação e do segmento, podendo chegar a cerca de 1.900 m em condições específicas. É aplicado em controle de processos e instrumentos inteligentes.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">11. AS-i (Actuator Sensor Interface)</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza cabo plano de dois condutores, normalmente amarelo, com perfuração por conectores próprios. Permite topologias em linha, árvore e estrela, dentro dos limites do sistema.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> dados e alimentação dos sensores/atuadores podem compartilhar o mesmo cabo. A comunicação utiliza modulação específica AS-i, com codificação de pulsos alternados. O cabo e a fonte devem ser próprios para AS-i.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> o mestre consulta os escravos em sequência, de forma cíclica. Os telegramas são curtos e possuem endereçamento, dados e verificação de erros.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> taxa bruta tradicional de 167 kb/s; comprimento típico de até 100 m por segmento sem repetidor ou extensão. O ciclo depende da quantidade de nós e da versão. Atua no nível de sensores e atuadores, conectando dispositivos simples ao controlador.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">12. IO-Link</h3>
+                    <p><span class="destaque">Meio e topologia:</span> comunicação ponto a ponto entre um mestre IO-Link e cada dispositivo, usando cabo de três ou cinco condutores não blindado, normalmente com conectores M12 ou M8.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinal digital serial de 24 V, com modos de comunicação COM1 (4,8 kb/s), COM2 (38,4 kb/s) e COM3 (230,4 kb/s). O cabo também fornece alimentação ao dispositivo, em condutores próprios.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> o mestre controla a comunicação cíclica e acíclica com o dispositivo. Os dados incluem processo, parâmetros e diagnóstico; há mecanismos de detecção de erros.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> comprimento máximo típico de 20 m entre mestre e dispositivo. O tempo de ciclo depende do modo COM e do tamanho dos dados. É determinístico dentro do ciclo configurado e atua no nível de sensores e atuadores inteligentes.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">13. DeviceNet</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza cabo tronco e derivações de par trançado, com conectores abertos, terminais ou conectores industriais. A topologia é barramento linear, com resistores de terminação nas extremidades.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> camada física baseada em CAN, com sinal diferencial. O cabo grosso ou fino pode transportar comunicação e alimentação DC no mesmo conjunto de condutores, conforme o projeto.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> utiliza CAN com arbitragem não destrutiva por prioridade baseada no identificador. As mensagens CAN incluem identificador, controle, dados e CRC.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> taxas de 125, 250 e 500 kb/s. A distância depende da taxa e do tipo de cabo: valores típicos do tronco principal são cerca de 500 m a 125 kb/s, 250 m a 250 kb/s e 100 m a 500 kb/s. Usado em sensores, atuadores e dispositivos de controle.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">14. EtherCAT</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza Ethernet industrial sobre cabo de par trançado, geralmente com conectores RJ45 ou M12; também admite fibra em determinadas soluções. Suporta linha, árvore, estrela e estruturas em anel.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinalização Ethernet, normalmente 100 Mb/s full-duplex. A alimentação dos equipamentos é separada ou fornecida por infraestrutura específica; cabos e blindagem devem atender ao ambiente industrial.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> o mestre envia um quadro que passa pelos dispositivos; cada escravo lê e insere seus dados durante a passagem, sem precisar receber uma mensagem individual. A integridade do quadro Ethernet utiliza FCS/CRC.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> 100 Mb/s; o segmento de cobre segue limites físicos da Ethernet, com até 100 m entre nós em cabeamento adequado. Pode alcançar ciclos muito curtos, na faixa de microssegundos, conforme a rede. É determinístico e indicado para controle de movimento e máquinas de alta velocidade.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">15. Modbus TCP</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza Ethernet sobre par trançado com conectores RJ45 ou fibra por equipamentos apropriados. A topologia comum é estrela com switches; também pode formar árvore.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinalização Ethernet. A alimentação é normalmente separada, embora PoE possa ser utilizado se os dispositivos forem compatíveis. A fibra oferece imunidade eletromagnética.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> Modbus é encapsulado em TCP/IP, normalmente na porta TCP 502. O cabeçalho MBAP identifica a transação e a unidade; em seguida vêm o código de função e os dados. A verificação de erros é tratada pelo Ethernet, TCP e demais camadas.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> depende da velocidade Ethernet e da rede IP; enlaces de cobre normalmente chegam a 100 m por segmento. Não garante tempo real estrito por si só. É usado para comunicação entre CLPs, supervisórios, medidores e equipamentos de automação.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">16. CANopen</h3>
+                    <p><span class="destaque">Meio e topologia:</span> utiliza barramento CAN sobre par trançado, geralmente blindado, com conectores D-Sub, M12 ou bornes conforme o equipamento. Exige barramento linear e terminação nas duas extremidades.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> sinal diferencial CAN. A alimentação dos nós costuma ser separada do par de comunicação. Blindagem e aterramento são definidos conforme a instalação.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> utiliza arbitragem CAN por prioridade do identificador. CANopen define objetos de comunicação, como PDO para dados de processo e SDO para configuração. O quadro CAN inclui identificador, dados e CRC.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> taxas de até 1 Mb/s em segmentos curtos; a distância pode chegar a aproximadamente 1.000 m em taxas baixas e diminui conforme a velocidade. É adequado a máquinas, acionamentos, sensores e controle distribuído.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">17. MQTT</h3>
+                    <p><span class="destaque">Meio e topologia:</span> protocolo de mensagens que funciona sobre TCP/IP, podendo utilizar Ethernet, Wi-Fi, fibra ou redes celulares. A arquitetura é publicação/assinatura com um broker central ou serviço equivalente.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> não define sinal elétrico próprio; depende da rede IP utilizada. Alimentação e cabeamento são definidos pela infraestrutura física. TLS pode proteger a comunicação.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> clientes publicam mensagens em tópicos e outros clientes inscritos recebem os dados por meio do broker. O pacote MQTT possui cabeçalho fixo, cabeçalho variável quando necessário e payload. QoS 0, 1 e 2 definem níveis de entrega.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> não determina uma taxa física nem distância; isso depende da rede subjacente. Não é determinístico para controle de movimento, pois depende de TCP/IP, broker e latência. É comum na integração IIoT, telemetria, supervisão e nuvem.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">18. OPC UA</h3>
+                    <p><span class="destaque">Meio e topologia:</span> padrão de comunicação independente do meio físico. É frequentemente utilizado sobre Ethernet e TCP/IP, em topologias estrela, árvore ou redes roteadas. Pode também utilizar outros mapeamentos, como PubSub.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> não define sinal elétrico próprio; depende de Ethernet, Wi-Fi, fibra ou outra rede IP. Alimentação é separada. Segurança pode incluir certificados, autenticação e criptografia.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> no modelo cliente-servidor, clientes consultam serviços e modelos de informação do servidor. No PubSub, dados são publicados para assinantes. As mensagens possuem estrutura definida pelo mapeamento e podem incluir mecanismos de segurança e integridade.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> depende da rede, implementação e perfil de comunicação; não possui uma taxa ou distância física própria. Não garante determinismo estrito em sua forma comum sobre TCP. É utilizado na integração entre controle, supervisão, sistemas corporativos e IIoT.</p>
+                </article>
+
+                <article class="cartao-tecnologia">
+                    <h3 class="titulo-componente">19. CC-Link</h3>
+                    <p><span class="destaque">Meio e topologia:</span> as versões clássicas utilizam cabo de par trançado blindado dedicado, conectores e bornes especificados pelo fabricante, em barramento linear. CC-Link IE utiliza Ethernet industrial e permite topologias conforme a versão.</p>
+                    <p><span class="destaque">Sinal e alimentação:</span> CC-Link clássico utiliza transmissão diferencial no meio físico. A alimentação dos dispositivos é normalmente separada. Blindagem, aterramento e terminação devem seguir as regras do sistema.</p>
+                    <p><span class="destaque">Acesso e mensagem:</span> comunicação cíclica organizada por estação mestre e estações remotas, com áreas de dados compartilhadas. A mensagem possui controle, endereçamento, dados e verificação de erros. As versões Ethernet utilizam quadros Ethernet.</p>
+                    <p><span class="destaque">Desempenho e aplicação:</span> CC-Link clássico alcança até 10 Mb/s, com distância total dependente da taxa e do cabo; em taxas menores, o barramento pode alcançar centenas de metros. CC-Link IE utiliza velocidades Ethernet, como 1 Gb/s em versões comuns. É aplicado em controle de máquinas, I/O e integração industrial.</p>
+                </article>
+            </div>
+            <p class="mensagem-vazia" id="mensagem-vazia">Nenhuma tecnologia encontrada.</p>
+        </section>
+
+        <section class="cartao-componente" id="analise">
+            <h2 class="titulo-secao">Roteiro de análise técnica</h2>
+            <p class="texto-introducao">Para comparar qualquer rede ou protocolo do trabalho, utilize os quatro grupos de critérios abaixo.</p>
+            <div class="grade-criterios">
+                <article class="cartao-criterio">
+                    <h3 class="titulo-componente">3.1. Estrutura Física e Cabeamento</h3>
+                    <p><span class="destaque">Meio de transmissão:</span> identifique o tipo de cabo ou meio sem fio, incluindo categoria, blindagem e tipo de fibra quando aplicável.</p>
+                    <p><span class="destaque">Conectores padronizados:</span> registre os conectores físicos, como RJ45, M12, D-Sub, LC/SC ou bornes.</p>
+                    <p><span class="destaque">Topologias suportadas:</span> verifique se a rede utiliza barramento, estrela, anel, árvore ou malha.</p>
+                </article>
+                <article class="cartao-criterio">
+                    <h3 class="titulo-componente">3.2. Interface Elétrica e Transmissão de Sinais</h3>
+                    <p><span class="destaque">Sinalização e níveis:</span> descreva o padrão elétrico ou óptico, como RS-485, 4–20 mA, FSK, Manchester ou pulsos de luz.</p>
+                    <p><span class="destaque">Alimentação pelo barramento:</span> informe se energia e dados compartilham os condutores ou se a alimentação é separada.</p>
+                    <p><span class="destaque">Isolação e proteção contra ruídos:</span> analise blindagem, aterramento, imunidade a EMI e, quando aplicável, segurança intrínseca/FISCO.</p>
+                </article>
+                <article class="cartao-criterio">
+                    <h3 class="titulo-componente">3.3. Protocolo de Enlace e Acesso ao Meio (MAC)</h3>
+                    <p><span class="destaque">Método de acesso:</span> explique como os nós coordenam as transmissões, por exemplo, mestre-escravo, CSMA/CD, CSMA/CA, token ou arbitragem.</p>
+                    <p><span class="destaque">Estrutura do quadro/mensagem:</span> identifique início/fim, origem, destino, dados úteis (payload) e verificação de erros, como CRC ou paridade.</p>
+                </article>
+                <article class="cartao-criterio">
+                    <h3 class="titulo-componente">3.4. Parâmetros operacionais e Desempenho</h3>
+                    <p><span class="destaque">Taxa de transmissão:</span> registre a velocidade em bit/s, kb/s, Mb/s ou Gb/s, diferenciando taxa física de taxa útil quando necessário.</p>
+                    <p><span class="destaque">Distância máxima:</span> informe o limite por segmento e as condições de uso de repetidores, switches ou acopladores.</p>
+                    <p><span class="destaque">Determinismo e tempo de ciclo:</span> explique se o tempo de resposta é previsível e adequado à aplicação.</p>
+                    <p><span class="destaque">Pirâmide da automação:</span> classifique a atuação em sensores/atuadores, controle/processos, supervisão ou integração IIoT/nuvem.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>by Zanella &trade; &copy;, 2026</p>
+    </footer>
+    <script src="./js/script.js"></script>
+</body>
+</html>
